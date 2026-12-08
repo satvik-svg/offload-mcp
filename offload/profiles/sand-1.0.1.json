@@ -1,0 +1,38 @@
+{
+  "app_version": "1.0.1",
+  "mined_at": "2026-10-29",
+  "compatible_with": "0.77.0",
+  "service": "aiserver.v1.GrokBotService",
+  "base": "https://api2.cursor.sh",
+  "client_type": "sand-desktop",
+  "notes": "CreateGrokBotAgentRequest gained optional visibility, team_id, bot_builder_requested, teammate_builder_requested. Seal/checksum/Temporal create unchanged from 0.77.0.",
+  "seal": {
+    "prefix": "v10",
+    "cipher": "AES-128-CBC",
+    "iv": "16-spaces",
+    "kdf": "PBKDF2-SHA1",
+    "salt": "saltysalt",
+    "rounds": 1003,
+    "keychain": "Grok Bot Safe Storage"
+  },
+  "checksum": {
+    "clock": "Date.now()/1e6",
+    "seed": 165,
+    "suffix": "machineId"
+  },
+  "methods": {
+    "ListGrokBotAgents": "unary",
+    "CreateGrokBotAgent": "unary",
+    "CreateGrokBotTemporalAgent": "unary",
+    "SendGrokBotUserMessage": "unary",
+    "WatchGrokBotTranscripts": "server-streaming",
+    "ListGrokBotTranscriptEntries": "unary",
+    "ListGrokBotAgentStatuses": "unary",
+    "ListGrokBotAgentSessions": "unary",
+    "InterruptGrokBotAgentRun": "unary",
+    "GetSandBoxRunState": "unary",
+    "EnsureSandBox": "unary",
+    "AddGrokBotAgentSkill": "unary",
+    "DeleteGrokBotAgent": "unary"
+  }
+}
