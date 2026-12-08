@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "offload-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial macOS CLI and MCP server that delegates research, reading, and long-running tasks to Grok Bot"
 readme = "README.md"
 license = "MIT"

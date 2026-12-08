@@ -48,6 +48,16 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(data["app_version"], "1.0.1")
         self.assertEqual(data["compatible_with"], "0.77.0")
 
+    def test_loads_bundled_1_7_0_and_same_major_fallback(self):
+        from offload.profile import load_profile
+
+        data = load_profile("1.7.0")
+        self.assertEqual(data["app_version"], "1.7.0")
+
+        fb = load_profile("1.9.3")
+        self.assertEqual(fb["app_version"], "1.7.0")
+        self.assertEqual(fb["_fallback_for"], "1.9.3")
+
     def test_unknown_version_lists_known(self):
         from offload.profile import ProfileError, load_profile
 

@@ -10,7 +10,7 @@ Your coding agent stays focused on writing code and making decisions. Grok Bot h
 
 ## Requirements
 
-- macOS with **Grok Bot.app** installed and signed in (`0.77.0` or `1.0.1`)
+- macOS with **Grok Bot.app** installed and signed in (`0.77.0`, `1.0.1`, `1.7.0`, or any compatible `1.x`)
 - Python 3.10+ (or `uv`)
 
 ---
