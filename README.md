@@ -97,6 +97,31 @@ offload init   # writes repo-local .grok/commands/offload.md for /offload in Gro
 
 ---
 
+## Disabling or Removing the MCP Server
+
+`offload-mcp` runs over stdio — it starts when your coding agent opens and exits automatically when you close your agent (no background daemon is left running).
+
+To disconnect it completely:
+- **Claude Code:** `claude mcp remove offload`
+- **Codex CLI:** `codex mcp remove offload`
+- **Cursor / Windsurf / Grok Build:** delete the `"offload"` entry from your MCP JSON config
+- **Grok Build slash command (if you ran `offload init`):** `rm -rf .grok/commands/offload.md .grok/hooks/offload-stop.json`
+
+---
+
+## Edge Cases & Troubleshooting
+
+| Situation | What happens | Fix |
+|---|---|---|
+| **Grok Bot.app not installed** | `doctor` fails listing `/Applications/Grok Bot.app` and `~/Applications/Grok Bot.app`; MCP calls return a clean error without crashing | Install Grok Bot.app and sign in (or set `OFFLOAD_APP` if installed elsewhere) |
+| **App installed, not signed in** | `doctor` fails on `secrets` (`sand-secrets.json` missing) | Open Grok Bot.app and sign in once |
+| **macOS Keychain prompt denied / timed out** | `doctor` fails on `auth` | Open Keychain Access → `Grok Bot Safe Storage` → grant **Always Allow** |
+| **Outdated Grok Bot.app** (older than `0.77.0`) | `doctor` refuses to guess RPCs and lists supported versions | Update Grok Bot.app |
+| **Newer `1.x` update** (e.g. `1.8.0`, `1.9.x`) | Automatically falls back to the latest `1.x` profile (`1.7.0`) | Works automatically (set `OFFLOAD_STRICT_PROFILE=1` to disable fallback) |
+| **Major `2.x` update** | Refuses to guess RPCs (`no profile for app 2.x`) | Upgrade `offload-mcp` (`uvx --refresh offload-mcp`) or pass `OFFLOAD_PROFILE` |
+
+---
+
 ## Privacy & Local-Only Guarantee
 
 - **No third-party servers:** talks only to the Grok Bot backend configured in the version profile.
