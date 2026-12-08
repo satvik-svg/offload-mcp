@@ -1,0 +1,16 @@
+runs/
+worktrees/
+logs/
+dist/
+build/
+*.egg-info/
+*.log
+.DS_Store
+.grok/
+
+# never commit secrets
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
